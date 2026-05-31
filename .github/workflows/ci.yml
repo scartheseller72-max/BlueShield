@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer and Pester
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          Install-Module Pester -MinimumVersion 5.5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+
+      - name: Validate bugcheck JSON
+        shell: pwsh
+        run: |
+          Get-Content data/BugCheckCodes.json -Raw | ConvertFrom-Json | Out-Null
+          Write-Host 'BugCheckCodes.json parsed successfully.'
+
+      - name: Validate module manifests
+        shell: pwsh
+        run: |
+          Get-ChildItem modules -Filter *.psd1 | ForEach-Object {
+            Test-ModuleManifest -Path $_.FullName | Out-Null
+            Write-Host ("OK: {0}" -f $_.Name)
+          }
+
+      - name: PSScriptAnalyzer (report only)
+        shell: pwsh
+        run: |
+          Invoke-ScriptAnalyzer -Path . -Recurse -Severity Warning,Error -ReportSummary |
+            Format-Table -AutoSize
+
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          Import-Module Pester -MinimumVersion 5.5.0 -Force
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = './tests'
+          $cfg.Run.Exit = $true
+          $cfg.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $cfg

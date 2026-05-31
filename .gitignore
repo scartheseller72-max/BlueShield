@@ -1,0 +1,22 @@
+# BlueShield runtime output
+*.log
+*.jsonl
+BlueShield-Reports/
+bs_analyze_*.txt
+
+# Build artifacts
+*.zip
+*.7z
+*.rar
+*.bundle
+
+# Editors / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS cruft
+Thumbs.db
+Desktop.ini
+.DS_Store

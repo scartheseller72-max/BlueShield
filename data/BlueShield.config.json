@@ -1,0 +1,20 @@
+{
+  "diagnostics": {
+    "maxBSODEvents": 50,
+    "recentDriverDays": 30,
+    "dumpAnalysisTimeoutSeconds": 240,
+    "driverRiskTop": 25
+  },
+  "reporting": {
+    "outputDir": "Desktop\\BlueShield-Reports",
+    "defaultFormat": "HTML",
+    "autoOpen": true
+  },
+  "logging": {
+    "level": "Info",
+    "logDir": "C:\\ProgramData\\BlueShield\\logs"
+  },
+  "repairs": {
+    "requireConfirmation": true
+  }
+}

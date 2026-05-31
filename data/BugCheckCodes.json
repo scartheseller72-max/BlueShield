@@ -1,0 +1,804 @@
+{
+  "0x0000000A": {
+    "name": "IRQL_NOT_LESS_OR_EQUAL",
+    "description": "A kernel-mode process or driver tried to access a memory address at an interrupt request level (IRQL) that was too high. Almost always a driver or memory fault.",
+    "causes": [
+      "Faulty, outdated or incompatible device driver",
+      "Defective or unstable RAM",
+      "Corrupted system services or antivirus filter drivers",
+      "Aggressive memory overclock / XMP instability"
+    ],
+    "fixes": [
+      "Update or roll back the most recently changed driver",
+      "Run Driver Verifier against third-party drivers",
+      "Test RAM with Windows Memory Diagnostic / MemTest86",
+      "Run sfc /scannow and DISM /RestoreHealth",
+      "Reset RAM to JEDEC defaults (disable XMP) to test"
+    ]
+  },
+  "0x00000019": {
+    "name": "BAD_POOL_HEADER",
+    "description": "A pool header (kernel heap) is corrupt. A driver wrote outside its allocation or freed memory twice.",
+    "causes": [
+      "Buggy driver corrupting the kernel pool",
+      "Faulty RAM",
+      "Disk corruption affecting paged pool"
+    ],
+    "fixes": [
+      "Identify the culprit with Driver Verifier (special pool)",
+      "Update storage and chipset drivers",
+      "Test RAM",
+      "Run chkdsk /scan and sfc /scannow"
+    ]
+  },
+  "0x0000001A": {
+    "name": "MEMORY_MANAGEMENT",
+    "description": "A severe memory management error occurred. Frequently a hardware (RAM) problem or a driver corrupting page tables.",
+    "causes": [
+      "Defective RAM or wrong memory timings",
+      "Driver corrupting memory",
+      "Failing storage / pagefile corruption"
+    ],
+    "fixes": [
+      "Run Windows Memory Diagnostic, then MemTest86 for a thorough pass",
+      "Disable XMP / set RAM to default speed",
+      "Update GPU and storage drivers",
+      "Run sfc /scannow and DISM /RestoreHealth"
+    ]
+  },
+  "0x0000001E": {
+    "name": "KMODE_EXCEPTION_NOT_HANDLED",
+    "description": "A kernel-mode program generated an exception the error handler did not catch. Parameter 1 is the exception code (e.g. 0xC0000005 access violation).",
+    "causes": [
+      "Faulty driver or system service",
+      "Incompatible hardware/firmware",
+      "Corrupted system files"
+    ],
+    "fixes": [
+      "Note parameter 1 (exception) and the faulting module from !analyze -v",
+      "Update or roll back the implicated driver",
+      "Run sfc /scannow and DISM /RestoreHealth",
+      "Update BIOS/UEFI firmware"
+    ]
+  },
+  "0x00000022": {
+    "name": "FILE_SYSTEM",
+    "description": "A problem occurred within a file system driver.",
+    "causes": [
+      "File system corruption",
+      "Failing disk",
+      "Filter driver (antivirus/backup) conflict"
+    ],
+    "fixes": [
+      "Run chkdsk /f /r on the affected volume",
+      "Update or temporarily remove third-party disk filter drivers",
+      "Check disk SMART health"
+    ]
+  },
+  "0x00000024": {
+    "name": "NTFS_FILE_SYSTEM",
+    "description": "A problem occurred inside ntfs.sys, the driver that reads and writes NTFS volumes. Strongly indicates disk or file-system corruption.",
+    "causes": [
+      "NTFS volume corruption",
+      "Failing or disconnecting drive / cable",
+      "Disk filter driver conflict"
+    ],
+    "fixes": [
+      "Run chkdsk /f /r on the system volume (schedule at reboot)",
+      "Check disk SMART and cabling/SATA port",
+      "Update storage controller (AHCI/RAID/NVMe) drivers",
+      "Back up data immediately if the disk is failing"
+    ]
+  },
+  "0x0000002E": {
+    "name": "DATA_BUS_ERROR",
+    "description": "A parity error in system memory was detected. Usually a hardware fault.",
+    "causes": [
+      "Defective RAM or video memory",
+      "Failing motherboard / cache",
+      "Corrupted drivers"
+    ],
+    "fixes": [
+      "Run a thorough RAM test (MemTest86)",
+      "Reseat RAM and GPU",
+      "Test with a single RAM stick at a time"
+    ]
+  },
+  "0x0000003B": {
+    "name": "SYSTEM_SERVICE_EXCEPTION",
+    "description": "An exception happened while executing a routine that transitions from non-privileged to privileged code (a system call).",
+    "causes": [
+      "Buggy or outdated driver (often graphics)",
+      "Corrupted system files",
+      "Third-party antivirus/security driver"
+    ],
+    "fixes": [
+      "Identify the faulting module with !analyze -v",
+      "Update GPU drivers (clean install with DDU if needed)",
+      "Run sfc /scannow and DISM /RestoreHealth",
+      "Temporarily remove third-party security software"
+    ]
+  },
+  "0x0000003D": {
+    "name": "INTERRUPT_EXCEPTION_NOT_HANDLED",
+    "description": "An interrupt handler generated an exception that was not handled. Usually a driver fault.",
+    "causes": [
+      "Faulty device driver",
+      "Kernel-mode software defect"
+    ],
+    "fixes": [
+      "Identify the faulting module with !analyze -v",
+      "Update or roll back the implicated driver",
+      "Run Driver Verifier"
+    ]
+  },
+  "0x0000004A": {
+    "name": "IRQL_GT_ZERO_AT_SYSTEM_SERVICE",
+    "description": "A thread returned to user mode from a system call while its IRQL was still above PASSIVE_LEVEL. A driver bug.",
+    "causes": [
+      "Driver returning at an incorrect IRQL",
+      "Kernel-mode software defect"
+    ],
+    "fixes": [
+      "Use Driver Verifier to find the offending driver",
+      "Update or remove recently installed drivers"
+    ]
+  },
+  "0x0000004E": {
+    "name": "PFN_LIST_CORRUPT",
+    "description": "The memory manager's page frame number (PFN) list is corrupt. Commonly faulty RAM or a driver corrupting memory.",
+    "causes": [
+      "Defective RAM",
+      "Driver corrupting physical memory descriptor lists",
+      "Unstable memory overclock"
+    ],
+    "fixes": [
+      "Run MemTest86 for several passes",
+      "Disable XMP / set RAM to default",
+      "Use Driver Verifier to find the driver",
+      "Update storage and network drivers"
+    ]
+  },
+  "0x00000050": {
+    "name": "PAGE_FAULT_IN_NONPAGED_AREA",
+    "description": "The system referenced invalid memory in a region that must always be resident. Commonly faulty RAM or a driver bug.",
+    "causes": [
+      "Defective RAM",
+      "Driver referencing freed/invalid memory",
+      "Corrupted NTFS or antivirus software"
+    ],
+    "fixes": [
+      "Test RAM (Windows Memory Diagnostic / MemTest86)",
+      "Run Driver Verifier",
+      "Run sfc /scannow and chkdsk",
+      "Roll back the most recent driver update"
+    ]
+  },
+  "0x0000005C": {
+    "name": "HAL_INITIALIZATION_FAILED",
+    "description": "The Hardware Abstraction Layer failed to initialize during early boot.",
+    "causes": [
+      "Firmware/ACPI configuration problem",
+      "Hardware fault",
+      "Incorrect boot configuration"
+    ],
+    "fixes": [
+      "Reset BIOS/UEFI to defaults and update firmware",
+      "Verify boot configuration (bcdedit)",
+      "Check for failing hardware"
+    ]
+  },
+  "0x0000006B": {
+    "name": "PROCESS1_INITIALIZATION_FAILED",
+    "description": "The Session Manager failed to initialize during boot, so Windows could not start.",
+    "causes": [
+      "Corrupted or missing system files",
+      "Damaged boot configuration",
+      "Disk corruption"
+    ],
+    "fixes": [
+      "Boot recovery and run Startup Repair",
+      "Run sfc /scannow and DISM /RestoreHealth offline",
+      "Run chkdsk /r",
+      "Use System Restore"
+    ]
+  },
+  "0x00000074": {
+    "name": "BAD_SYSTEM_CONFIG_INFO",
+    "description": "The SYSTEM registry hive is corrupt or contains invalid configuration data.",
+    "causes": [
+      "Corrupted registry (often after a bad shutdown)",
+      "Damaged boot configuration data"
+    ],
+    "fixes": [
+      "Boot recovery and run Startup Repair",
+      "Repair the BCD (bootrec /rebuildbcd)",
+      "Restore the registry from a RegBack/restore point",
+      "Use System Restore"
+    ]
+  },
+  "0x00000077": {
+    "name": "KERNEL_STACK_INPAGE_ERROR",
+    "description": "A page of kernel stack could not be read from the paging file or disk. Typically a storage problem.",
+    "causes": [
+      "Failing disk or bad sectors",
+      "Loose SATA/NVMe cable",
+      "Faulty RAM",
+      "Boot-sector virus"
+    ],
+    "fixes": [
+      "Run chkdsk /f /r and check SMART health",
+      "Reseat drive cables",
+      "Test RAM",
+      "Run an offline malware scan"
+    ]
+  },
+  "0x0000007A": {
+    "name": "KERNEL_DATA_INPAGE_ERROR",
+    "description": "A page of kernel data could not be read from the paging file or disk into memory. Often a storage problem.",
+    "causes": [
+      "Failing disk or bad sectors",
+      "Loose SATA/NVMe cable",
+      "Faulty RAM",
+      "Virus affecting the MBR"
+    ],
+    "fixes": [
+      "Run chkdsk /f /r and check SMART health",
+      "Reseat drive cables",
+      "Test RAM",
+      "Scan for malware offline"
+    ]
+  },
+  "0x0000007B": {
+    "name": "INACCESSIBLE_BOOT_DEVICE",
+    "description": "Windows lost access to the system partition during boot. Frequent after storage-controller mode changes or driver issues.",
+    "causes": [
+      "AHCI/RAID/Intel VMD mode changed in BIOS",
+      "Missing or broken storage driver",
+      "Boot/BCD corruption",
+      "Failing boot disk"
+    ],
+    "fixes": [
+      "Restore the original SATA mode (AHCI vs RAID/VMD) in BIOS",
+      "Boot into recovery and run Startup Repair",
+      "Rebuild BCD (bootrec /rebuildbcd)",
+      "Inject correct storage drivers"
+    ]
+  },
+  "0x0000007E": {
+    "name": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+    "description": "A system thread generated an exception that was not handled. The error often names the faulting .sys file on screen.",
+    "causes": [
+      "Incompatible or corrupt driver (graphics, network, audio)",
+      "Corrupted system files",
+      "Failing hardware"
+    ],
+    "fixes": [
+      "Note the .sys file shown and update/replace that driver",
+      "Clean-install GPU drivers (DDU)",
+      "Run sfc /scannow and DISM /RestoreHealth",
+      "Boot Safe Mode to remove the offending driver"
+    ]
+  },
+  "0x0000007F": {
+    "name": "UNEXPECTED_KERNEL_MODE_TRAP",
+    "description": "The CPU generated a trap the kernel did not allow (commonly a double fault). Often hardware or overclock related.",
+    "causes": [
+      "RAM or CPU instability / overclock",
+      "Overheating",
+      "Mismatched memory modules"
+    ],
+    "fixes": [
+      "Remove all overclocks (CPU/RAM/XMP)",
+      "Test RAM and monitor temperatures",
+      "Update BIOS/UEFI"
+    ]
+  },
+  "0x0000009C": {
+    "name": "MACHINE_CHECK_EXCEPTION",
+    "description": "The CPU detected an unrecoverable hardware error via its Machine Check Architecture.",
+    "causes": [
+      "CPU or power-delivery fault",
+      "Overclock/undervolt instability",
+      "Overheating",
+      "Failing PSU"
+    ],
+    "fixes": [
+      "Clear all overclock/undervolt settings",
+      "Check cooling and reapply thermal paste",
+      "Test the power supply",
+      "Update BIOS/UEFI microcode"
+    ]
+  },
+  "0x0000009F": {
+    "name": "DRIVER_POWER_STATE_FAILURE",
+    "description": "A driver failed to complete a power transition (sleep/resume/shutdown) in time.",
+    "causes": [
+      "Driver mishandling sleep/resume (network, GPU, USB, storage)",
+      "Fast Startup conflicts",
+      "Outdated chipset/power drivers"
+    ],
+    "fixes": [
+      "Update chipset, GPU, network and storage drivers",
+      "Disable Fast Startup",
+      "Roll back recent driver changes",
+      "Use Driver Verifier to pinpoint the driver"
+    ]
+  },
+  "0x000000A0": {
+    "name": "INTERNAL_POWER_ERROR",
+    "description": "The power policy manager experienced a fatal error, frequently during hibernate/resume.",
+    "causes": [
+      "Power or hibernation driver fault",
+      "Outdated firmware/chipset drivers",
+      "Insufficient disk space for hiberfil.sys"
+    ],
+    "fixes": [
+      "Update BIOS/UEFI and chipset drivers",
+      "Disable Fast Startup / hibernation to test",
+      "Free disk space on the system drive",
+      "Update GPU drivers"
+    ]
+  },
+  "0x000000B4": {
+    "name": "VIDEO_DRIVER_INIT_FAILURE",
+    "description": "Windows could not enter graphics mode because the display driver failed to initialize.",
+    "causes": [
+      "Corrupt or incompatible GPU driver",
+      "Conflicting display settings"
+    ],
+    "fixes": [
+      "Boot Safe Mode",
+      "Clean-install the GPU driver (DDU)",
+      "Reset display resolution/settings"
+    ]
+  },
+  "0x000000B8": {
+    "name": "ATTEMPTED_SWITCH_FROM_DPC",
+    "description": "An illegal operation was attempted inside a deferred procedure call (DPC) routine.",
+    "causes": [
+      "Defective driver performing a blocking operation in a DPC"
+    ],
+    "fixes": [
+      "Use Driver Verifier to identify the driver",
+      "Update or remove the implicated driver"
+    ]
+  },
+  "0x000000BE": {
+    "name": "ATTEMPTED_WRITE_TO_READONLY_MEMORY",
+    "description": "A driver attempted to write to a read-only segment of memory.",
+    "causes": [
+      "Defective driver",
+      "Corrupted system service"
+    ],
+    "fixes": [
+      "Update or remove the recently installed driver",
+      "Run Driver Verifier",
+      "Run sfc /scannow"
+    ]
+  },
+  "0x000000C1": {
+    "name": "SPECIAL_POOL_DETECTED_MEMORY_CORRUPTION",
+    "description": "A driver wrote to an invalid section of the special pool. Usually surfaced by Driver Verifier.",
+    "causes": [
+      "Driver writing out of bounds",
+      "Driver currently under verification"
+    ],
+    "fixes": [
+      "Read the faulting .sys from !analyze -v and update/replace it",
+      "Run verifier /reset once the culprit is found"
+    ]
+  },
+  "0x000000C2": {
+    "name": "BAD_POOL_CALLER",
+    "description": "A kernel process or driver made an illegal pool allocation request.",
+    "causes": [
+      "Driver allocating/freeing memory incorrectly",
+      "Faulty RAM"
+    ],
+    "fixes": [
+      "Use Driver Verifier with special pool",
+      "Update the implicated driver",
+      "Test RAM"
+    ]
+  },
+  "0x000000C4": {
+    "name": "DRIVER_VERIFIER_DETECTED_VIOLATION",
+    "description": "Driver Verifier caught a driver performing an illegal operation. The faulting driver is named in the dump.",
+    "causes": [
+      "A driver currently under Driver Verifier violated a rule"
+    ],
+    "fixes": [
+      "Read the faulting .sys from !analyze -v and update/replace it",
+      "Run 'verifier /reset' once the culprit is found",
+      "Boot Safe Mode if it will not start"
+    ]
+  },
+  "0x000000C5": {
+    "name": "DRIVER_CORRUPTED_EXPOOL",
+    "description": "The system tried to access invalid memory at a high IRQL, usually because a driver corrupted the pool.",
+    "causes": [
+      "Driver corrupting kernel pool",
+      "Faulty RAM"
+    ],
+    "fixes": [
+      "Run Driver Verifier (special pool)",
+      "Test RAM",
+      "Update drivers"
+    ]
+  },
+  "0x000000C7": {
+    "name": "TIMER_OR_DPC_INVALID",
+    "description": "A kernel timer or DPC was found in an invalid (freed or pageable) memory region.",
+    "causes": [
+      "Driver freeing memory that still contains a timer/DPC"
+    ],
+    "fixes": [
+      "Use Driver Verifier to find the driver",
+      "Update or remove the implicated driver"
+    ]
+  },
+  "0x000000CA": {
+    "name": "PNP_DETECTED_FATAL_ERROR",
+    "description": "The Plug and Play manager encountered a fatal error, usually caused by a bad PnP driver.",
+    "causes": [
+      "Faulty or incompatible Plug and Play driver",
+      "Bad device firmware"
+    ],
+    "fixes": [
+      "Update or roll back the device driver",
+      "Check Device Manager for the failing device",
+      "Update device firmware"
+    ]
+  },
+  "0x000000CE": {
+    "name": "DRIVER_UNLOADED_WITHOUT_CANCELLING_PENDING_OPERATIONS",
+    "description": "A driver unloaded without cancelling timers, DPCs, worker threads or other pending operations.",
+    "causes": [
+      "Driver cleanup bug"
+    ],
+    "fixes": [
+      "Identify the faulting driver with !analyze -v",
+      "Update or remove that driver",
+      "Run Driver Verifier"
+    ]
+  },
+  "0x000000D1": {
+    "name": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+    "description": "A driver accessed pageable (or invalid) memory at an IRQL that was too high. The single most common driver-caused stop code.",
+    "causes": [
+      "Network, GPU or storage driver bug",
+      "Outdated firmware",
+      "Faulty RAM"
+    ],
+    "fixes": [
+      "Identify the faulting driver with !analyze -v",
+      "Update or roll back that driver",
+      "Run Driver Verifier",
+      "Update network adapter and chipset drivers"
+    ]
+  },
+  "0x000000D8": {
+    "name": "DRIVER_USED_EXCESSIVE_PTES",
+    "description": "A driver requested an excessive number of system page table entries (PTEs), exhausting them.",
+    "causes": [
+      "Driver leaking PTEs / mapping too much memory"
+    ],
+    "fixes": [
+      "Use Driver Verifier to identify the driver",
+      "Update or replace the leaking driver"
+    ]
+  },
+  "0x000000EA": {
+    "name": "THREAD_STUCK_IN_DEVICE_DRIVER",
+    "description": "A device driver is spinning in an infinite loop, usually waiting for hardware to become idle. Often a GPU driver.",
+    "causes": [
+      "GPU driver fault or failing graphics card",
+      "Overheating GPU"
+    ],
+    "fixes": [
+      "Clean-install the GPU driver (DDU)",
+      "Check GPU temperatures and reseat the card",
+      "Test with a different GPU if possible"
+    ]
+  },
+  "0x000000ED": {
+    "name": "UNMOUNTABLE_BOOT_VOLUME",
+    "description": "Windows could not mount the boot volume. The file system or disk is damaged.",
+    "causes": [
+      "Boot volume corruption",
+      "Failing disk",
+      "Bad cabling"
+    ],
+    "fixes": [
+      "Boot recovery and run chkdsk /r on the OS volume",
+      "Run Startup Repair",
+      "Check SMART health and cabling"
+    ]
+  },
+  "0x000000EF": {
+    "name": "CRITICAL_PROCESS_DIED",
+    "description": "A process essential to Windows (e.g. csrss, wininit) terminated unexpectedly.",
+    "causes": [
+      "Corrupted system files",
+      "Faulty driver",
+      "Malware",
+      "Bad RAM or disk corruption"
+    ],
+    "fixes": [
+      "Run sfc /scannow and DISM /RestoreHealth (from recovery if it cannot boot)",
+      "Run chkdsk",
+      "Boot Safe Mode and uninstall recent updates/drivers",
+      "Scan for malware"
+    ]
+  },
+  "0x000000F4": {
+    "name": "CRITICAL_OBJECT_TERMINATION",
+    "description": "A critical system process or thread terminated, forcing a stop. Frequently storage related.",
+    "causes": [
+      "Failing system disk / SSD firmware",
+      "Loose cabling",
+      "Corrupted system files"
+    ],
+    "fixes": [
+      "Check SMART health and update SSD firmware",
+      "Run chkdsk /f /r",
+      "Reseat the boot drive",
+      "Run sfc and DISM"
+    ]
+  },
+  "0x000000F5": {
+    "name": "FLTMGR_FILE_SYSTEM",
+    "description": "The Filter Manager (fltmgr.sys) encountered a fatal error. Often a third-party file-system filter driver.",
+    "causes": [
+      "Antivirus/backup/encryption filter driver conflict",
+      "File-system corruption"
+    ],
+    "fixes": [
+      "Update or temporarily remove third-party filter drivers (AV, backup)",
+      "Run chkdsk and sfc /scannow",
+      "Check for conflicting security software"
+    ]
+  },
+  "0x000000F7": {
+    "name": "DRIVER_OVERRAN_STACK_BUFFER",
+    "description": "A driver overran a stack-based buffer (stack cookie violation).",
+    "causes": [
+      "Buggy driver",
+      "Memory corruption"
+    ],
+    "fixes": [
+      "Identify and update the faulting driver",
+      "Run Driver Verifier",
+      "Test RAM"
+    ]
+  },
+  "0x000000FC": {
+    "name": "ATTEMPTED_EXECUTE_OF_NOEXECUTE_MEMORY",
+    "description": "A driver attempted to execute code from a non-executable memory region (DEP violation).",
+    "causes": [
+      "Defective driver",
+      "Corrupted system service"
+    ],
+    "fixes": [
+      "Update/remove the faulting driver",
+      "Run Driver Verifier",
+      "Run sfc /scannow"
+    ]
+  },
+  "0x000000FE": {
+    "name": "BUGCODE_USB_DRIVER",
+    "description": "An error occurred in a USB driver. Often a USB controller, hub or peripheral problem.",
+    "causes": [
+      "Faulty USB driver/controller",
+      "Defective USB device or hub",
+      "Outdated chipset drivers"
+    ],
+    "fixes": [
+      "Update chipset and USB controller drivers",
+      "Disconnect USB devices to isolate the culprit",
+      "Disable USB selective suspend"
+    ]
+  },
+  "0x00000101": {
+    "name": "CLOCK_WATCHDOG_TIMEOUT",
+    "description": "An expected clock interrupt on a secondary CPU core was not received. Strongly indicates CPU instability.",
+    "causes": [
+      "CPU overclock/undervolt instability",
+      "Outdated BIOS/microcode",
+      "Overheating",
+      "Multi-core driver issue"
+    ],
+    "fixes": [
+      "Remove all overclock/undervolt settings",
+      "Update BIOS/UEFI (CPU microcode)",
+      "Check cooling and temperatures",
+      "Update chipset drivers"
+    ]
+  },
+  "0x00000109": {
+    "name": "CRITICAL_STRUCTURE_CORRUPTION",
+    "description": "The kernel detected that critical kernel code or data was corrupted (Patchguard).",
+    "causes": [
+      "Faulty RAM",
+      "Driver patching the kernel",
+      "Malware/rootkit",
+      "Hardware instability"
+    ],
+    "fixes": [
+      "Test RAM thoroughly",
+      "Remove tools that hook the kernel (some AV/cheats)",
+      "Run sfc and a malware scan",
+      "Clear overclocks"
+    ]
+  },
+  "0x0000010E": {
+    "name": "VIDEO_MEMORY_MANAGEMENT_INTERNAL",
+    "description": "The video memory manager encountered an unexpected condition.",
+    "causes": [
+      "GPU driver fault",
+      "Failing video memory"
+    ],
+    "fixes": [
+      "Clean-install GPU drivers (DDU)",
+      "Test the GPU / lower memory clocks",
+      "Update DirectX runtime"
+    ]
+  },
+  "0x00000113": {
+    "name": "VIDEO_DXGKRNL_FATAL_ERROR",
+    "description": "The DirectX graphics kernel subsystem (dxgkrnl) detected a fatal error.",
+    "causes": [
+      "GPU driver bug",
+      "DirectX runtime problem"
+    ],
+    "fixes": [
+      "Clean-install the GPU driver (DDU)",
+      "Update the DirectX runtime",
+      "Test the graphics card"
+    ]
+  },
+  "0x00000116": {
+    "name": "VIDEO_TDR_ERROR",
+    "description": "An attempt to reset the display driver and recover from a timeout (TDR) failed.",
+    "causes": [
+      "GPU driver crash",
+      "Overheating or failing GPU",
+      "Unstable GPU overclock"
+    ],
+    "fixes": [
+      "Clean-install GPU drivers (DDU)",
+      "Check GPU temps and clean dust",
+      "Remove GPU overclock",
+      "Test the card in another system"
+    ]
+  },
+  "0x00000119": {
+    "name": "VIDEO_SCHEDULER_INTERNAL_ERROR",
+    "description": "The video scheduler detected a fatal violation, usually from the graphics driver.",
+    "causes": [
+      "GPU driver bug",
+      "Failing graphics hardware"
+    ],
+    "fixes": [
+      "Clean-install GPU drivers (DDU)",
+      "Test/replace the GPU",
+      "Reseat the card and check power connectors"
+    ]
+  },
+  "0x00000124": {
+    "name": "WHEA_UNCORRECTABLE_ERROR",
+    "description": "A fatal hardware error was reported through the Windows Hardware Error Architecture. This is hardware, not software.",
+    "causes": [
+      "CPU instability / overclock / undervolt",
+      "Failing CPU, motherboard or PSU",
+      "Overheating",
+      "Bad RAM"
+    ],
+    "fixes": [
+      "Remove ALL overclock/undervolt settings, reset BIOS to defaults",
+      "Update BIOS/UEFI (CPU microcode)",
+      "Check temperatures and the power supply",
+      "Test RAM and individual components"
+    ]
+  },
+  "0x0000012B": {
+    "name": "FAULTY_HARDWARE_CORRUPTED_PAGE",
+    "description": "A single-bit error was found in a memory page, indicating a hardware (RAM) fault.",
+    "causes": [
+      "Defective RAM",
+      "Unstable memory overclock"
+    ],
+    "fixes": [
+      "Run MemTest86 for several passes",
+      "Disable XMP / set memory to default",
+      "Replace the faulty module"
+    ]
+  },
+  "0x00000133": {
+    "name": "DPC_WATCHDOG_VIOLATION",
+    "description": "A deferred procedure call ran too long or the system was stuck at high IRQL. Classic on old SSD firmware or incompatible drivers after an upgrade.",
+    "causes": [
+      "Outdated SSD firmware",
+      "Old SATA AHCI driver (iaStorA)",
+      "Incompatible drivers after a Windows feature update"
+    ],
+    "fixes": [
+      "Update SSD firmware",
+      "Set the SATA driver to the Microsoft AHCI (storahci) driver",
+      "Update chipset and storage drivers",
+      "Update BIOS/UEFI"
+    ]
+  },
+  "0x00000139": {
+    "name": "KERNEL_SECURITY_CHECK_FAILURE",
+    "description": "The kernel detected corruption of a critical data structure (a security/integrity check failed).",
+    "causes": [
+      "Driver incompatibility (often after an upgrade)",
+      "Faulty RAM",
+      "Disk corruption",
+      "Malware"
+    ],
+    "fixes": [
+      "Update or roll back recent drivers",
+      "Run sfc /scannow and DISM /RestoreHealth",
+      "Run chkdsk and test RAM",
+      "Use Driver Verifier to find the driver"
+    ]
+  },
+  "0x00000144": {
+    "name": "BUGCODE_USB3_DRIVER",
+    "description": "An error occurred in the USB 3.x driver stack.",
+    "causes": [
+      "Faulty USB 3 controller/driver",
+      "Defective USB device or hub",
+      "Outdated chipset drivers"
+    ],
+    "fixes": [
+      "Update chipset and USB 3 controller drivers",
+      "Disconnect USB devices to isolate the culprit",
+      "Disable USB selective suspend"
+    ]
+  },
+  "0x00000154": {
+    "name": "UNEXPECTED_STORE_EXCEPTION",
+    "description": "The store manager (compressed memory store) caught an unexpected exception. Often disk, RAM or antivirus.",
+    "causes": [
+      "Failing disk / SSD firmware",
+      "Faulty RAM",
+      "Third-party antivirus",
+      "Driver fault"
+    ],
+    "fixes": [
+      "Run chkdsk /f /r and check SMART; update SSD firmware",
+      "Test RAM with MemTest86",
+      "Update storage drivers",
+      "Temporarily remove third-party antivirus"
+    ]
+  },
+  "0xC000021A": {
+    "name": "STATUS_SYSTEM_PROCESS_TERMINATED",
+    "description": "A user-mode subsystem critical to boot (winlogon or csrss) was terminated, so Windows shut down.",
+    "causes": [
+      "Corrupted system files after a bad update",
+      "Mismatched system DLLs",
+      "Malware"
+    ],
+    "fixes": [
+      "Boot recovery and run sfc /scannow and DISM /RestoreHealth offline",
+      "Uninstall the last quality/feature update",
+      "Use System Restore",
+      "Scan for malware"
+    ]
+  },
+  "0xDEADDEAD": {
+    "name": "MANUALLY_INITIATED_CRASH",
+    "description": "The user deliberately triggered a crash (keyboard CrashOnCtrlScroll or the NotMyFault tool). Not a real fault.",
+    "causes": [
+      "Intentional crash for testing dump collection"
+    ],
+    "fixes": [
+      "No action needed; confirms dump generation works"
+    ]
+  }
+}
